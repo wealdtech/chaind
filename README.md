@@ -259,7 +259,7 @@ We gratefully acknowledge the Ethereum Foundation for supporting chaind through 
 
 ## Maintainers
 
-Jim McDonald: [@mcdee](https://github.com/mcdee).
+Chris Berry: [@bez625](https://github.com/Bez625).
 
 ## Contribute
 
