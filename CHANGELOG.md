@@ -1,3 +1,6 @@
+dev:
+  - drop fully expired validator balance and epoch summary partitions when pruning a partitioned database, releasing their disk space
+
 0.11.0:
   - support gloas: store execution payload bids, and execution payloads from envelopes once a child block confirms them
 

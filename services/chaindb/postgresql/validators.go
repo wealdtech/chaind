@@ -717,6 +717,15 @@ func (s *Service) PruneValidatorBalances(ctx context.Context, to phase0.Epoch, r
 		return ErrNoTransaction
 	}
 
+	// Drop partitions that are entirely expired to release their disk space.
+	// This is not possible when retaining validators, as their rows must remain.
+	if s.partitioned && len(retain) == 0 {
+		if err := s.dropExpiredPartitions(ctx, "t_validator_balances", to); err != nil {
+			// Not fatal: the delete below still prunes the rows, and dropping is retried next time.
+			log.Warn().Err(err).Msg("Failed to drop expired validator balance partitions")
+		}
+	}
+
 	// Build the query.
 	queryBuilder := strings.Builder{}
 	queryVals := make([]any, 0)
