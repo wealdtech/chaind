@@ -150,6 +150,8 @@ summarizer:
 
 This will store 6 month's worth of balances, and 1 year's worth of epoch summaries.  Retention periods are [ISO 8601 durations](https://en.wikipedia.org/wiki/ISO_8601#Durations).  Note that if it is not desired to retain any balance or epoch summary data then the retention can be set to "PT0s".
 
+If the database is partitioned (`chaindb.partitioned: true`), pruning drops daily partitions once all of their data has passed the retention period, returning their disk space to the operating system.  Partitions are not dropped when `retain` is set, as the rows for the retained validators must be kept; in this case rows are deleted, which frees space for reuse by PostgreSQL but does not reduce the size of the database on disk.
+
 ## Upgrading `chaind`
 `chaind` should upgrade automatically from earlier versions.  Note that the upgrade process can take a long time to complete, especially where data needs to be refetched or recalculated.  `chaind` should be left to complete the upgrade, to avoid the situation where additional fields are not fully populated.  If chaind is ever stopped or crashes while upgrading and this situation does happen, one should rerun `chaind` with the options `--blocks.start-slot=0 --blocks.refetch=true` to force `chaind` to refetch all blocks.
 

@@ -32,7 +32,8 @@ import (
 
 // Service is a chain database service.
 type Service struct {
-	pool *pgxpool.Pool
+	pool        *pgxpool.Pool
+	partitioned bool
 }
 
 // module-wide log.
@@ -65,7 +66,8 @@ func New(ctx context.Context, params ...Parameter) (*Service, error) {
 	}()
 
 	s := &Service{
-		pool: pool,
+		pool:        pool,
+		partitioned: parameters.partitioned,
 	}
 
 	if parameters.partitioned {
